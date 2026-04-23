@@ -1,0 +1,56 @@
+<!-- Project Procedure: Agentic AI Case Study Migration to FastAPI -->
+
+This document outlines the detailed and simple steps taken during this assignment to modernize the `student_enrollment_agent.py` application.
+
+<!-- Overview -->
+The goal was to transition the script from a basic terminal-only experience to a robust, Pythonic Web API and Chat Application using the modern FastAPI web framework.
+
+<!-- Steps Completed -->
+
+<!-- 1. Installed Required Dependencies -->
+- We first updated the Python environment to include essential web-serving libraries.
+- Installed `fastapi`, `uvicorn` (the ASGI server used to run the API), and `pydantic`.
+
+<!-- 2. Initialized the FastAPI Application -->
+- Imported `FastAPI`, `uvicorn`, and `HTMLResponse` into the project file.
+- Created an instance of the backend using: 
+  `app = FastAPI(title="University Admissions Assistant")`
+
+<!-- 3. Exposed Agent Tools as API Endpoints -->
+- The original script contained standard Python functions (`get_program_info`, `get_deadlines`, `check_application_status`).
+- We integrated FastAPI Decorators to physically convert these tools into highly accessible REST API endpoints.
+- This made the agent's capabilities exposed over standard HTTP protocols, making the architecture highly relevant to standard Python backend development.
+
+<!-- 4. Setup Chat/Reasoning Endpoint -->
+- We created a Pydantic structure (`ChatRequest` and `ChatResponse`) to validate incoming messages.
+- Added a `POST /chat` endpoint (`@app.post("/chat")`) which takes the user's message, feeds it to the `StudentEnrollmentAgent` reasoning loop, and subsequently returns both the agent's internal thought process and the final response.
+
+ <!-- 5. Designed and Embedded the Web UI -->
+- Wrote a modern HTML/CSS interface for the "University Admissions Agent".
+- This frontend interacts with the `POST /chat` endpoint dynamically via JavaScript (`fetch()`).
+- Injected this HTML content directly into a `GET /` root endpoint so it behaves as an all-in-one full-stack server.
+
+<!-- 6. Configured the Server Runner -->
+- Replaced the terminal `run_professional_demo()` function with the standard Uvicorn runner:
+  `uvicorn.run(app, host="127.0.0.1", port=8000)`
+- This keeps a persistent background server alive that actively listens for browser requests.
+
+<!-- How to Test the Final Application -->
+1. Start the Code: Open up your terminal and run:
+   python student_enrollment_agent.py
+
+2. Access the Chat Experience: Go to http://127.0.0.1:8000/ in any web browser.
+
+3. Access the APIs/Swagger Docs: Go to http://127.0.0.1:8000/docs to see the automatically generated Tool endpoint documentation.
+
+<!-- How to Deploy via Docker -->
+The application is also fully containerized. Here is how to build and run it using Docker:
+
+1. Application Config: Ensure the uvicorn server in `student_enrollment_agent.py` binds to `host="0.0.0.0"` and the `Dockerfile` exposes the port via `EXPOSE 8000`.
+2. Build the Docker Image: Open your terminal in the project directory and run:
+   docker build -t enrollment-helper-agent .
+
+3. Run the Docker Container: Start the container in detached mode and map port 8000 to your machine:
+   docker run -d -p 8000:8000 enrollment-helper-agent
+
+4. Access the App: Just like the local version, navigate to http://127.0.0.1:8000/ in your browser.
